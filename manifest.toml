@@ -1,0 +1,47 @@
+[[entry]]
+name = "zshrc"
+source = "files/zshrc-.zshrc"
+target = "~/.zshrc"
+backup = true
+
+[[entry]]
+name = "hypr"
+source = "files/hypr-hypr"
+target = "/home/kody/.config/hypr"
+backup = true
+
+[[entry]]
+name = "kitty"
+source = "files/kitty-kitty"
+target = "/home/kody/.config/kitty"
+backup = true
+
+[[entry]]
+name = "ranger"
+source = "files/ranger-ranger"
+target = "/home/kody/.config/ranger"
+backup = true
+
+[[entry]]
+name = "uv"
+source = "files/uv-uv"
+target = "/home/kody/.config/uv"
+backup = true
+
+[[entry]]
+name = "waybar"
+source = "files/waybar-waybar"
+target = "/home/kody/.config/waybar"
+backup = true
+
+[[entry]]
+name = "zellij"
+source = "files/zellij-zellij"
+target = "/home/kody/.config/zellij"
+backup = true
+
+[[entry]]
+name = "gitconfig"
+source = "files/gitconfig-.gitconfig"
+target = "/home/kody/.gitconfig"
+backup = true

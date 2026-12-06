@@ -1,0 +1,8 @@
+[user]
+	name = kody
+	email = wangzhaojie219@163.com
+[init]
+	defaultBranch = main
+[core]
+	editor = nvim
+	autocrlf = input
