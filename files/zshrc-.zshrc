@@ -29,6 +29,8 @@ alias lt='lsd --tree'
 
 alias ze="zellij"
 
+alias dt="dotman"
+
 
 # >>> clashctl >>>
 export CLASHCTL_HOME=/home/kody/.clashctl
