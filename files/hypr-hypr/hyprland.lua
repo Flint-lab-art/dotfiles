@@ -2,7 +2,6 @@
 ---- MY PROGRAMS ----
 ---------------------
 
-
 -- ===== 变量与环境 =====
 require("config.variables")
 require("config.env")
@@ -23,6 +22,3 @@ require("config.rules")
 -- ===== 自启动与键位 =====
 require("config.autostart")
 require("config.keybindings")
-
--- ===== 插件 =====
-require("config.plugins")

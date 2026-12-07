@@ -1,0 +1,9 @@
+[pyprland]
+plugins = ["scratchpads"]
+
+[scratchpads.term]
+command = "kitty --class=dropdown-terminal"
+class = "dropdown-terminal"
+animation = "fade"    # 从顶部滑下的动画效果
+margin = 60
+size = "70% 70%"         # 占据屏幕宽度的 70%，高度的 50%

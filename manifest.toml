@@ -45,3 +45,15 @@ name = "gitconfig"
 source = "files/gitconfig-.gitconfig"
 target = "/home/kody/.gitconfig"
 backup = true
+
+[[entry]]
+name = "pypr"
+source = "files/pypr-pypr"
+target = "~/.config/pypr"
+backup = true
+
+[[entry]]
+name = "mako"
+source = "files/mako-mako"
+target = "~/.config/mako"
+backup = true

@@ -1,0 +1,31 @@
+# 字体：用你桌面/终端同款字体，字号看喜好
+font=JetBrainsMono Nerd Font 11
+
+# 宽度和高度（通知的胖瘦）
+# width=360
+# height=120
+
+# 颜色：背景、文字、边框、进度条
+# 把这里的色号换成你 Waybar/Hyprland 主题里的主色
+background-color=#1e1e2e66
+text-color=#cdd6f4
+border-color=#89b4faB3
+border-radius=10
+border-size=2
+
+# 外观细节：圆角、边框厚度、内边距
+border-radius=10
+border-size=2
+padding=12
+
+# 外边距（通知离屏幕边缘的距离）
+margin=10
+
+# 位置：右上角
+anchor=top-right
+
+# 其他常用行为
+default-timeout=5000
+max-visible=5
+icons=1
+max-icon-size=48
