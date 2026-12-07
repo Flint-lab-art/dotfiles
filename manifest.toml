@@ -17,12 +17,6 @@ target = "/home/kody/.config/kitty"
 backup = true
 
 [[entry]]
-name = "ranger"
-source = "files/ranger-ranger"
-target = "/home/kody/.config/ranger"
-backup = true
-
-[[entry]]
 name = "uv"
 source = "files/uv-uv"
 target = "/home/kody/.config/uv"
@@ -53,7 +47,13 @@ target = "~/.config/pypr"
 backup = true
 
 [[entry]]
-name = "mako"
-source = "files/mako-mako"
-target = "~/.config/mako"
+name = "yazi"
+source = "files/yazi-yazi"
+target = "~/.config/yazi"
+backup = true
+
+[[entry]]
+name = "swaync"
+source = "files/swaync-swaync"
+target = "~/.config/swaync"
 backup = true

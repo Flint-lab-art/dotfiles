@@ -9,6 +9,7 @@ hl.config({
 	},
 	master = {
 		new_status = "master",
+		mfact = 0.55,
 	},
 	scrolling = {
 		fullscreen_on_one_column = true,

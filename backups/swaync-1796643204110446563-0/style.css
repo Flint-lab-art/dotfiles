@@ -1,0 +1,552 @@
+
+/* ==========================================================
+ * SwayNC Theme
+ * Catppuccin Macchiato + Lavender
+ * Font: JetBrainsMono Nerd Font
+ * ========================================================== */
+
+
+/* ----------------------------------------------------------
+ * 1. Global
+ * ---------------------------------------------------------- */
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 11pt;
+    color: #CAD3F5;
+}
+
+window {
+    background: transparent;
+}
+
+notificationwindow,
+blankwindow {
+    background: transparent;
+}
+
+.blank-window,
+.floating-notifications {
+    background: transparent;
+}
+
+
+/* ----------------------------------------------------------
+ * 2. Control Center
+ * ---------------------------------------------------------- */
+
+.control-center {
+    background-color: rgba(36, 39, 58, 0.72);
+    border: 1px solid rgba(183, 189, 248, 0.45);
+    border-radius: 16px;
+    padding: 12px;
+}
+
+.control-center .control-center-list {
+    background: transparent;
+}
+
+.control-center .control-center-list-placeholder {
+    color: #8087A2;
+    opacity: 0.75;
+}
+
+
+/* ----------------------------------------------------------
+ * 3. Notifications
+ * ---------------------------------------------------------- */
+
+.notification-row {
+    outline: none;
+    background: transparent;
+}
+
+.notification-row .notification-background {
+    background: transparent;
+}
+
+.notification-row .notification-background .notification {
+    background-color: rgba(54, 58, 79, 0.92);
+    border: 1px solid #494D64;
+    border-radius: 13px;
+    margin: 5px 7px;
+    padding: 5px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+}
+
+.notification-row .notification-background .notification:hover {
+    background-color: #3E4259;
+    border-color: rgba(183, 189, 248, 0.65);
+}
+
+.notification-row .notification-background .notification.low {
+    border-color: #494D64;
+}
+
+.notification-row .notification-background .notification.normal {
+    border-color: rgba(183, 189, 248, 0.55);
+}
+
+.notification-row .notification-background .notification.critical {
+    border: 2px solid #ED8796;
+    background-color: rgba(73, 45, 62, 0.95);
+}
+
+
+/* Notification text */
+
+.notification .summary {
+    color: #CAD3F5;
+    font-size: 11pt;
+    font-weight: bold;
+}
+
+.notification .body {
+    color: #B8C0E0;
+    font-size: 10pt;
+}
+
+.notification .time {
+    color: #8087A2;
+    font-size: 9pt;
+}
+
+
+/* Notification icons */
+
+.notification image,
+.notification image.app-icon {
+    -gtk-icon-size: 48px;
+}
+
+
+/* Notification action buttons */
+
+.notification-action > button {
+    background-color: #494D64;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    color: #CAD3F5;
+    padding: 6px 12px;
+    margin: 4px;
+}
+
+.notification-action > button:hover {
+    background-color: #B7BDF8;
+    color: #24273A;
+    border-color: #B7BDF8;
+}
+
+
+/* Close button */
+
+.close-button {
+    background-color: #494D64;
+    color: #CAD3F5;
+    border: none;
+    border-radius: 50%;
+    padding: 4px;
+    margin: 6px;
+}
+
+.close-button:hover {
+    background-color: #ED8796;
+    color: #24273A;
+}
+
+
+/* ----------------------------------------------------------
+ * 4. Floating Notifications
+ * ---------------------------------------------------------- */
+
+.floating-notifications {
+    background: transparent;
+}
+
+.floating-notifications .notification {
+    background-color: rgba(54, 58, 79, 0.94);
+    border: 1px solid rgba(183, 189, 248, 0.5);
+    border-radius: 13px;
+    margin: 5px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+
+/* ----------------------------------------------------------
+ * 5. Common Widgets
+ * ---------------------------------------------------------- */
+
+.widget {
+    background-color: rgba(54, 58, 79, 0.72);
+    border: 1px solid rgba(73, 77, 100, 0.8);
+    border-radius: 13px;
+    margin: 6px;
+    padding: 10px;
+}
+
+
+/* Title */
+
+.widget-title {
+    background: transparent;
+    border: none;
+}
+
+.widget-title > label {
+    color: #B7BDF8;
+    font-size: 14pt;
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+.widget-title > button {
+    background-color: #494D64;
+    color: #CAD3F5;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    padding: 6px 10px;
+    margin-left: 8px;
+}
+
+.widget-title > button:hover {
+    background-color: #B7BDF8;
+    color: #24273A;
+}
+
+
+/* Label */
+
+.widget-label > label {
+    color: #CAD3F5;
+    font-size: 11pt;
+}
+
+
+/* ----------------------------------------------------------
+ * 6. Do Not Disturb
+ * ---------------------------------------------------------- */
+
+.widget-dnd {
+    background-color: rgba(54, 58, 79, 0.72);
+    border: 1px solid #494D64;
+    border-radius: 13px;
+    padding: 10px;
+}
+
+.widget-dnd label {
+    color: #CAD3F5;
+    font-size: 11pt;
+    font-weight: bold;
+}
+
+.widget-dnd switch {
+    background-color: #494D64;
+    border: 1px solid #6E738D;
+    border-radius: 20px;
+    min-width: 42px;
+    min-height: 22px;
+}
+
+.widget-dnd switch:checked {
+    background-color: #B7BDF8;
+    border-color: #B7BDF8;
+}
+
+.widget-dnd switch slider {
+    background-color: #CAD3F5;
+    border-radius: 50%;
+}
+
+
+/* ----------------------------------------------------------
+ * 7. Quick Buttons
+ * ---------------------------------------------------------- */
+
+.widget-buttons-grid {
+    background: transparent;
+    border: none;
+}
+
+.widget-buttons-grid flowboxchild {
+    padding: 3px;
+}
+
+.widget-buttons-grid flowboxchild > button {
+    background-color: rgba(73, 77, 100, 0.8);
+    color: #CAD3F5;
+    border: 1px solid rgba(110, 115, 141, 0.35);
+    border-radius: 12px;
+    padding: 12px;
+    min-height: 40px;
+}
+
+.widget-buttons-grid flowboxchild > button:hover {
+    background-color: #5B6078;
+    border-color: #B7BDF8;
+}
+
+.widget-buttons-grid flowboxchild > button.toggle:checked {
+    background-color: #B7BDF8;
+    border-color: #B7BDF8;
+    color: #24273A;
+}
+
+
+/* ----------------------------------------------------------
+ * 8. Media Player
+ * ---------------------------------------------------------- */
+
+.widget-mpris {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.widget-mpris .widget-mpris-player {
+    background-color: #363A4F;
+    border: 1px solid rgba(183, 189, 248, 0.3);
+    border-radius: 14px;
+    margin: 8px;
+    box-shadow: none;
+}
+
+.widget-mpris .mpris-background {
+    filter: blur(10px);
+}
+
+.widget-mpris .mpris-overlay {
+    background-color: rgba(36, 39, 58, 0.78);
+    border-radius: 14px;
+    padding: 14px;
+}
+
+.widget-mpris .widget-mpris-title {
+    color: #CAD3F5;
+    font-size: 12pt;
+    font-weight: bold;
+}
+
+.widget-mpris .widget-mpris-subtitle {
+    color: #A5ADCB;
+    font-size: 10pt;
+}
+
+.widget-mpris .widget-mpris-album-art {
+    border-radius: 10px;
+}
+
+.widget-mpris .mpris-overlay button {
+    background: transparent;
+    color: #CAD3F5;
+    border: none;
+    border-radius: 9px;
+    padding: 6px;
+}
+
+.widget-mpris .mpris-overlay button:hover {
+    background-color: rgba(183, 189, 248, 0.2);
+    color: #B7BDF8;
+}
+
+
+/* ----------------------------------------------------------
+ * 9. Volume & Brightness
+ * ---------------------------------------------------------- */
+
+.widget-volume,
+.widget-backlight {
+    background-color: rgba(54, 58, 79, 0.72);
+    border: 1px solid #494D64;
+    border-radius: 13px;
+    padding: 10px;
+}
+
+.widget-volume label,
+.widget-backlight label,
+.widget-slider label {
+    color: #B7BDF8;
+    font-weight: bold;
+}
+
+scale trough {
+    background-color: #494D64;
+    border-radius: 10px;
+    min-height: 7px;
+}
+
+scale highlight {
+    background-color: #B7BDF8;
+    border-radius: 10px;
+}
+
+scale slider {
+    background-color: #CAD3F5;
+    border: 2px solid #B7BDF8;
+    border-radius: 50%;
+    min-width: 14px;
+    min-height: 14px;
+}
+
+
+/* Per-app volume */
+
+.per-app-volume {
+    background-color: #363A4F;
+    border: 1px solid #494D64;
+    border-radius: 10px;
+    margin: 8px;
+    padding: 8px;
+}
+
+
+/* ----------------------------------------------------------
+ * 10. Calendar
+ * ---------------------------------------------------------- */
+
+.widget-calendar {
+    background-color: rgba(54, 58, 79, 0.72);
+    border: 1px solid #494D64;
+    border-radius: 13px;
+    padding: 12px;
+    margin: 6px;
+}
+
+.widget-calendar .calendar-container .day-label {
+    color: #B7BDF8;
+    font-size: 10pt;
+    font-weight: bold;
+}
+
+.widget-calendar .calendar-container .date-label {
+    color: #CAD3F5;
+    font-size: 14pt;
+    font-weight: bold;
+}
+
+.widget-calendar calendar {
+    background-color: transparent;
+    color: #CAD3F5;
+    border: none;
+    padding: 6px;
+}
+
+.widget-calendar calendar:selected {
+    background-color: #B7BDF8;
+    color: #24273A;
+    border-radius: 8px;
+}
+
+.widget-calendar calendar:indeterminate {
+    color: #6E738D;
+}
+
+.widget-calendar calendar.highlight {
+    color: #B7BDF8;
+    font-weight: bold;
+}
+
+
+/* ----------------------------------------------------------
+ * 11. Inhibitors
+ * ---------------------------------------------------------- */
+
+.widget-inhibitors {
+    background-color: rgba(54, 58, 79, 0.72);
+    border: 1px solid #494D64;
+    border-radius: 13px;
+    padding: 10px;
+}
+
+.widget-inhibitors > label {
+    color: #B7BDF8;
+    font-size: 12pt;
+    font-weight: bold;
+}
+
+.widget-inhibitors > button {
+    background-color: #494D64;
+    color: #CAD3F5;
+    border: none;
+    border-radius: 9px;
+}
+
+
+/* ----------------------------------------------------------
+ * 12. Menubar
+ * ---------------------------------------------------------- */
+
+.widget-menubar {
+    background: transparent;
+    border: none;
+}
+
+.widget-menubar > .menu-button-bar {
+    background: transparent;
+}
+
+.widget-menubar > .menu-button-bar > .start {
+    margin-left: 8px;
+}
+
+.widget-menubar > .menu-button-bar > .end {
+    margin-right: 8px;
+}
+
+.widget-menubar > .menu-button-bar > .widget-menubar-container button {
+    background-color: #494D64;
+    color: #CAD3F5;
+    border: none;
+    border-radius: 9px;
+    margin: 0 4px;
+    padding: 8px;
+}
+
+.widget-menubar > .menu-button-bar > .widget-menubar-container button:hover {
+    background-color: #B7BDF8;
+    color: #24273A;
+}
+
+.widget-menubar > revealer * button {
+    background-color: #494D64;
+    color: #CAD3F5;
+    border-radius: 9px;
+    margin: 8px;
+}
+
+
+/* ----------------------------------------------------------
+ * 13. Scrollbar
+ * ---------------------------------------------------------- */
+
+scrollbar {
+    background: transparent;
+}
+
+scrollbar trough {
+    background: transparent;
+}
+
+scrollbar slider {
+    background-color: #6E738D;
+    border-radius: 8px;
+    min-width: 5px;
+    min-height: 30px;
+}
+
+scrollbar slider:hover {
+    background-color: #B7BDF8;
+}
+
+
+/* ----------------------------------------------------------
+ * 14. Tooltips
+ * ---------------------------------------------------------- */
+
+tooltip {
+    background-color: #24273A;
+    color: #CAD3F5;
+    border: 1px solid #B7BDF8;
+    border-radius: 8px;
+    padding: 6px 10px;
+}
+

@@ -38,3 +38,14 @@ export CLASHCTL_HOME=/home/kody/.clashctl
 # <<< clashctl <<<
 export PATH="$PATH:$(go env GOPATH)/bin"
 source "$HOME/.cargo/env"
+
+function y() {
+    local tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
+    yazi "$@" --cwd-file="$tmp"
+
+    if cwd="$(cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
+        builtin cd -- "$cwd"
+    fi
+
+    rm -f -- "$tmp"
+}

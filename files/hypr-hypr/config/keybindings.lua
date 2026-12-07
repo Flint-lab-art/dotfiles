@@ -8,10 +8,12 @@ local vars = require("config.variables")
 local mainMod = vars.mainMod
 local terminal = vars.terminal
 local fileManager = vars.fileManager
-local menu = vars.menu
 
 -- 打开终端
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
+
+-- 将当前窗口设为主窗口
+hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.layout("swapwithmaster master"))
 
 -- 关闭当前窗口
 hl.bind(mainMod .. " + SHIFT + q", hl.dsp.window.close())
@@ -22,14 +24,17 @@ hl.bind(
 	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'")
 )
 
+-- 打开/关闭通知中心
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t"))
+
+-- 切换勿扰模式
+hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("swaync-client -d"))
+
 -- 打开文件管理器
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 
 -- 切换窗口浮动/平铺
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-
--- 打开菜单/启动器
-hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
 
 -- 切换伪平铺 (Pseudo-tiling)
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
@@ -49,10 +54,7 @@ hl.bind(mainMod .. " + apostrophe", function()
 end)
 
 -- 锁屏
-hl.bind(
-	mainMod .. " + L",
-	hl.dsp.exec_cmd('swaylock -f -i "$(find ~/Pictures/wallpapers/ -type f | shuf -n 1)" -s fill')
-)
+hl.bind(mainMod .. " + CTRL + L", hl.dsp.exec_cmd("~/.config/hypr/scripts/hyprlock-random"))
 
 -- 切换到工作区 1
 hl.bind(mainMod .. " + 1", hl.dsp.focus({ workspace = 1 }))

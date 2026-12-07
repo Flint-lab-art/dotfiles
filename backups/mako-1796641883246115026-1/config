@@ -1,0 +1,26 @@
+# 字体
+font=JetBrainsMono Nerd Font 11
+
+# 尺寸
+width=360
+height=120
+
+# Catppuccin Macchiato
+background-color=#24273A
+text-color=#CAD3F5
+border-color=#B7BDF8
+
+# 外观
+border-radius=10
+border-size=2
+padding=12
+margin=10
+
+# 位置
+anchor=top-right
+
+# 行为
+default-timeout=5000
+max-visible=5
+icons=1
+max-icon-size=48

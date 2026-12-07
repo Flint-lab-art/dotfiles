@@ -11,16 +11,13 @@ local terminal = "kitty"
 -- 默认文件管理器
 local fileManager = "strata"
 
--- 默认应用启动器
-local menu = "wofi --show drun"
-
 ---------------------
 ------ EXPORTS ------
 ---------------------
 
 return {
-    mainMod     = mainMod,
-    terminal    = terminal,
-    fileManager = fileManager,
-    menu        = menu,
+	mainMod = mainMod,
+	terminal = terminal,
+	fileManager = fileManager,
+	menu = menu,
 }
