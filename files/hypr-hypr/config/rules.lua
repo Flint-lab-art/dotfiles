@@ -20,3 +20,9 @@ hl.layer_rule({
 	match = { namespace = "notifications" },
 	blur = true,
 })
+
+hl.window_rule({
+	match = { class = "^(hyprland-cheatsheet)$" },
+	float = true,
+	opacity = "0.94",
+})
