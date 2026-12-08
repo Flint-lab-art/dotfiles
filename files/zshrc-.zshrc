@@ -21,8 +21,6 @@ export RUSTUP_UPDATE_ROOT=https://mirrors.tuna.tsinghua.edu.cn/rustup/rustup
 # User aliases
 alias vim="nvim"
 
-alias ra="ranger"
-
 alias ll='lsd -l'
 alias la='lsd -la'
 alias lt='lsd --tree'
