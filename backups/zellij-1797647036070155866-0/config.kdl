@@ -1,0 +1,152 @@
+// ========== 根级选项 ==========
+
+// 启用自定义主题（定义在文件下方的 themes 块中）
+theme "vorin-macchiato"
+explicit_theme_hue "dark"
+
+// 启动时默认进入 normal 模式
+default_mode "normal"
+
+// 窗格边框
+pane_frames true
+pane_frame_style "full"
+rounded_corners true
+
+// UI 微调
+ui {
+    pane_frames {
+        rounded_corners true
+        hide_session_name true
+        border_style "single"
+        floating_border_style "single"
+        floating_border_rounded_corners true
+    }
+}
+
+simplified_ui false
+mouse_hover_effects false
+mouse_hover_tips false
+focus_follows_mouse false
+visual_bell false
+show_startup_tips false
+show_release_notes false
+
+// Web 客户端字体（仅在使用 web 客户端时生效）
+web_client {
+    font "monospace"
+}
+
+// ========== 插件别名 ==========
+plugins {
+    about location="zellij:about"
+    compact-bar location="zellij:compact-bar"
+    configuration location="zellij:configuration"
+    filepicker location="zellij:strider" {
+        cwd "/"
+    }
+    plugin-manager location="zellij:plugin-manager"
+    session-manager location="zellij:session-manager"
+    status-bar location="zellij:status-bar"
+    strider location="zellij:strider"
+    tab-bar location="zellij:tab-bar"
+    welcome-screen location="zellij:session-manager" {
+        welcome_screen true
+    }
+}
+
+// 新会话启动时后台加载的插件
+load_plugins {
+    zellij:link
+}
+
+// ========== 自定义主题 ==========
+themes {
+    vorin-macchiato {
+        // 未选中文本
+        text_unselected {
+            base "#CAD3F5"
+            background "#24273A"
+            emphasis_0 "#B7BDF8"
+            emphasis_1 "#8AADF4"
+            emphasis_2 "#A6DA95"
+            emphasis_3 "#F5A97F"
+        }
+        // 选中文本
+        text_selected {
+            base "#24273A"
+            background "#B7BDF8"
+            emphasis_0 "#24273A"
+            emphasis_1 "#363A4F"
+            emphasis_2 "#494D64"
+            emphasis_3 "#24273A"
+        }
+        // 其余 ribbon / table / list / frame / exit_code 配色保持不变
+        // ...
+    }
+}
+
+// ========== 键位绑定 ==========
+// 使用 clear-defaults=true 完全覆盖内置键位
+keybinds clear-defaults=true {
+    locked {
+        bind "Ctrl g" { SwitchToMode "normal"; }
+    }
+
+    pane {
+        bind "left"  { MoveFocus "left"; }
+        bind "down"  { MoveFocus "down"; }
+        bind "up"    { MoveFocus "up"; }
+        bind "right" { MoveFocus "right"; }
+        bind ";"     { FocusLastPane; }
+        bind "c"     { SwitchToMode "renamepane"; PaneNameInput 0; }
+        bind "d"     { NewPane "down"; SwitchToMode "normal"; }
+        bind "e"     { TogglePaneEmbedOrFloating; SwitchToMode "normal"; }
+        bind "f"     { ToggleFocusFullscreen; SwitchToMode "normal"; }
+        bind "Shift f" { ToggleFocusNoUiFullscreen; SwitchToMode "normal"; }
+        bind "h"     { MoveFocus "left"; }
+        bind "i"     { TogglePanePinned; SwitchToMode "normal"; }
+        bind "j"     { MoveFocus "down"; }
+        bind "k"     { MoveFocus "up"; }
+        bind "l"     { MoveFocus "right"; }
+        bind "n"     { NewPane; SwitchToMode "normal"; }
+        bind "p"     { SwitchFocus; }
+        bind "Ctrl p" { SwitchToMode "normal"; }
+        bind "r"     { NewPane "right"; SwitchToMode "normal"; }
+        bind "s"     { NewPane "stacked"; SwitchToMode "normal"; }
+        bind "w"     { ToggleFloatingPanes; SwitchToMode "normal"; }
+        bind "z"     { TogglePaneFrames; SwitchToMode "normal"; }
+    }
+
+    tab {
+        bind "left"  { GoToPreviousTab; }
+        bind "down"  { GoToNextTab; }
+        bind "up"    { GoToPreviousTab; }
+        bind "right" { GoToNextTab; }
+        bind "1"     { GoToTab 1; SwitchToMode "normal"; }
+        bind "2"     { GoToTab 2; SwitchToMode "normal"; }
+        bind "3"     { GoToTab 3; SwitchToMode "normal"; }
+        bind "4"     { GoToTab 4; SwitchToMode "normal"; }
+        bind "5"     { GoToTab 5; SwitchToMode "normal"; }
+        bind "6"     { GoToTab 6; SwitchToMode "normal"; }
+        bind "7"     { GoToTab 7; SwitchToMode "normal"; }
+        bind "8"     { GoToTab 8; SwitchToMode "normal"; }
+        bind "9"     { GoToTab 9; SwitchToMode "normal"; }
+        bind "["     { BreakPaneLeft; SwitchToMode "normal"; }
+        bind "]"     { BreakPaneRight; SwitchToMode "normal"; }
+        bind "b"     { BreakPane; SwitchToMode "normal"; }
+        bind "h"     { GoToPreviousTab; }
+        bind "j"     { GoToNextTab; }
+        bind "k"     { GoToPreviousTab; }
+        bind "l"     { GoToNextTab; }
+        bind "n"     { NewTab; SwitchToMode "normal"; }
+        bind "r"     { SwitchToMode "renametab"; TabNameInput 0; }
+        bind "s"     { ToggleActiveSyncTab; SwitchToMode "normal"; }
+        bind "Ctrl t" { SwitchToMode "normal"; }
+        bind "x"     { CloseTab; SwitchToMode "normal"; }
+        bind "tab"   { ToggleTab; }
+    }
+
+    // resize / move / scroll / search / session / tmux 等模式保持不变
+    // 注意：scroll 和 search 中共享的翻页/滚动键位建议保留在各自模式内，
+    // 不再重复写到 shared_among 中，减少重复。
+}

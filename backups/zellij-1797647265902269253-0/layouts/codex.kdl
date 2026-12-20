@@ -1,0 +1,34 @@
+
+layout {
+    // 所有 Tab 统一使用默认顶部和底部状态栏
+    default_tab_template {
+        // 顶部 Tab Bar
+        pane size=1 borderless=true {
+            plugin location="zellij:tab-bar"
+        }
+
+        // 中间工作区域
+        children
+
+        // 底部 Status Bar 和快捷键提示
+        pane size=2 borderless=true {
+            plugin location="zellij:status-bar"
+        }
+    }
+
+    // Neovim 编辑器
+    tab name="Editor" focus=true {
+        pane command="nvim"
+    }
+
+    // Codex AI 编程助手
+    tab name="Agent" {
+        pane command="codex"
+    }
+
+    // 普通终端
+    tab name="Shell" {
+        pane
+    }
+}
+

@@ -1,0 +1,29 @@
+layout {
+    // 所有 Tab 共用顶部标签栏和底部状态栏
+    default_tab_template {
+        pane size=1 borderless=true {
+            plugin location="tab-bar"
+        }
+
+        children
+
+        pane size=2 borderless=true {
+            plugin location="status-bar"
+        }
+    }
+
+    // 编辑器
+    tab name="  EDITOR  " focus=true {
+        pane command="nvim"
+    }
+
+    // AI 助手
+    tab name="  CODEX  " {
+        pane command="codex"
+    }
+
+    // 终端
+    tab name="  SHELL  " {
+        pane
+    }
+}

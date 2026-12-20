@@ -1,0 +1,90 @@
+
+# ==========================================
+# Environment
+# ==========================================
+
+export EDITOR="nvim"
+export VISUAL="nvim"
+
+export PATH="$HOME/.local/bin:$PATH"
+
+export RUSTUP_DIST_SERVER=https://mirrors.tuna.tsinghua.edu.cn/rustup
+export RUSTUP_UPDATE_ROOT=https://mirrors.tuna.tsinghua.edu.cn/rustup/rustup
+
+# ==========================================
+# Antidote
+# ==========================================
+
+source "/usr/share/zsh-antidote/antidote.zsh"
+
+# Initialize completion
+autoload -Uz compinit
+compinit
+
+# Load plugins
+antidote load
+
+# ==========================================
+# Starship
+# ==========================================
+
+eval "$(starship init zsh)"
+
+# ==========================================
+# CLI tools
+# ==========================================
+
+alias vim="nvim"
+
+alias ll='lsd -l'
+alias la='lsd -la'
+alias lt='lsd --tree'
+
+alias ze="zellij"
+alias dt="dotman"
+
+# ==========================================
+# Go
+# ==========================================
+
+if command -v go >/dev/null 2>&1; then
+    export PATH="$(go env GOPATH)/bin:$PATH"
+fi
+
+# ==========================================
+# Rust
+# ==========================================
+
+[[ -f "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
+
+# ==========================================
+# ClashCTL
+# ==========================================
+
+export CLASHCTL_HOME="$HOME/.clashctl"
+[[ -s "$CLASHCTL_HOME/scripts/cmd/clashctl.sh" ]] && \
+    source "$CLASHCTL_HOME/scripts/cmd/clashctl.sh"
+
+# ==========================================
+# Yazi
+# ==========================================
+
+function y() {
+    local tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
+    yazi "$@" --cwd-file="$tmp"
+
+    if cwd="$(cat -- "$tmp")" && \
+        [ -n "$cwd" ] && \
+        [ "$cwd" != "$PWD" ]; then
+        builtin cd -- "$cwd"
+    fi
+
+    rm -f -- "$tmp"
+}
+
+
+# ==========================================
+# Atuin - Shell History
+# ==========================================
+
+eval "$(atuin init zsh --disable-up-arrow)"

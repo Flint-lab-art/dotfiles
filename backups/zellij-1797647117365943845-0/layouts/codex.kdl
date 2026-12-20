@@ -1,0 +1,15 @@
+
+layout {
+    tab name="Editor" focus=true {
+        pane command="nvim"
+    }
+
+    tab name="Agent" {
+        pane command="codex"
+    }
+
+    tab name="Shell" {
+        pane
+    }
+}
+

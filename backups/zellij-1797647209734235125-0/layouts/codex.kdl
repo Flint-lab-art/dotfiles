@@ -1,0 +1,17 @@
+layout {
+    // Codex AI 编程助手
+    tab name="Agent" {
+        pane command="codex"
+    }
+
+    // Neovim 编辑器
+    tab name="Editor" focus=true {
+        pane command="nvim"
+    }
+
+    // 普通终端
+    tab name="Shell" {
+        pane
+    }
+}
+
