@@ -16,7 +16,7 @@ hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.layout("swapwithmaster master"))
 
 -- 关闭当前窗口
-hl.bind(mainMod .. " + SHIFT + q", hl.dsp.window.close())
+hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.window.close())
 
 -- 退出 Hyprland
 hl.bind(

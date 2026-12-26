@@ -36,3 +36,7 @@
     line-numbers = true
     side-by-side = true
     syntax-theme = Catppuccin Macchiato
+
+[url "https://ghproxy.io/https://github.com/"]
+	insteadOf = https://github.com/
+

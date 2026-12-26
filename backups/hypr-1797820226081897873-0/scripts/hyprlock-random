@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+WALLPAPER_DIR="$HOME/Pictures/wallpapers"
+WALLPAPER_LINK="$HOME/.cache/hyprlock-wallpaper"
+
+# 收集支持的图片
+mapfile -d '' wallpapers < <(
+    find "$WALLPAPER_DIR" -type f \
+        \( -iname '*.jpg' -o -iname '*.jpeg' \
+        -o -iname '*.png' -o -iname '*.webp' \) \
+        -print0
+)
+
+if (( ${#wallpapers[@]} == 0 )); then
+    notify-send "Hyprlock" "没有找到可用壁纸"
+    exit 1
+fi
+
+# 随机选择一张
+index=$(( RANDOM % ${#wallpapers[@]} ))
+
+ln -sfn -- "${wallpapers[$index]}" "$WALLPAPER_LINK"
+
+exec hyprlock "$@"

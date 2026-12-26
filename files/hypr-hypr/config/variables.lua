@@ -19,5 +19,4 @@ return {
 	mainMod = mainMod,
 	terminal = terminal,
 	fileManager = fileManager,
-	menu = menu,
 }

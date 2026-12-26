@@ -17,6 +17,15 @@ hl.window_rule({
 	opacity = "0.85",
 })
 
+-- 微信 
+hl.window_rule({
+    name = "float-wechat",
+    match = { class = "wechat" },
+    float = true,
+    center = true,
+    size = { 1000, 700 },
+})
+
 -- ==========================================
 -- Layer Rules
 -- ==========================================

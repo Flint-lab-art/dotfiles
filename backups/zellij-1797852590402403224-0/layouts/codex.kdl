@@ -1,0 +1,34 @@
+layout {
+    default_tab_template {
+        // 顶部标签栏
+        pane size=1 borderless=true {
+            plugin location="tab-bar"
+        }
+
+        children
+
+        // 底部状态栏
+        pane size=2 borderless=true {
+            plugin location="status-bar"
+        }
+    }
+
+    // 开发工作区：Neovim + Codex
+    tab name="  DEV  " focus=true {
+        pane split_direction="vertical" {
+            pane command="nvim" {
+                size "55%"
+            }
+
+            pane command="codex" {
+                size "45%"
+            }
+        }
+    }
+
+    // 独立终端
+    tab name="  SHELL  " {
+        pane
+    }
+}
+
